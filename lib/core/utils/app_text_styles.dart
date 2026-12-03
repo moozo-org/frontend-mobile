@@ -104,9 +104,32 @@ abstract final class AppTextStyles {
     color: AppColors.textMuted,
   );
 
+  // Logo wordmark ("moozo.")
+  static TextStyle get logo => _sora.copyWith(
+    fontSize: 30,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -1,
+    height: 1,
+    color: AppColors.textPrimary,
+  );
+
+  // Form input value
+  static TextStyle get input => _manrope.copyWith(
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+    color: AppColors.textPrimary,
+  );
+
+  // Inline text link ("Mot de passe oublié ?")
+  static TextStyle get link => _manrope.copyWith(
+    fontSize: 12.5,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
+  );
+
   // Buttons
   static TextStyle get button => _sora.copyWith(
-    fontSize: 14,
+    fontSize: 15,
     fontWeight: FontWeight.w600,
     color: AppColors.textOnDark,
   );

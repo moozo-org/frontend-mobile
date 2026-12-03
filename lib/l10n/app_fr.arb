@@ -1,0 +1,293 @@
+{
+  "@@locale": "fr",
+  "appTagline": "Réinvente l'organisation d'événements.",
+  "@appTagline": {
+    "description": "Product tagline."
+  },
+  "commonCancel": "Annuler",
+  "@commonCancel": {
+    "description": "Generic cancel button."
+  },
+  "commonSave": "Enregistrer",
+  "@commonSave": {
+    "description": "Generic save button."
+  },
+  "commonOr": "ou",
+  "@commonOr": {
+    "description": "Divider between two sign-in options."
+  },
+  "fieldFirstName": "Prénom",
+  "@fieldFirstName": {
+    "description": "Form field label."
+  },
+  "fieldLastName": "Nom",
+  "@fieldLastName": {
+    "description": "Form field label: family name."
+  },
+  "fieldEmail": "Courriel",
+  "@fieldEmail": {
+    "description": "Form field label."
+  },
+  "fieldEmailOrPhone": "Courriel ou téléphone",
+  "@fieldEmailOrPhone": {
+    "description": "Form field label: one field accepting either."
+  },
+  "fieldPhone": "Téléphone",
+  "@fieldPhone": {
+    "description": "Form field label."
+  },
+  "fieldPassword": "Mot de passe",
+  "@fieldPassword": {
+    "description": "Form field label."
+  },
+  "signUpTitle": "Créer un compte",
+  "@signUpTitle": {
+    "description": "Screen 01 title."
+  },
+  "signUpSubtitle": "Quelques infos et c'est parti.",
+  "@signUpSubtitle": {
+    "description": "Screen 01 subtitle."
+  },
+  "signUpPasswordHint": "8 caractères min., 1 majuscule, 1 chiffre.",
+  "@signUpPasswordHint": {
+    "description": "Screen 01, password rules under the field."
+  },
+  "signUpTerms": "J'accepte les {terms} et la politique de confidentialité.",
+  "@signUpTerms": {
+    "description": "Screen 01, consent checkbox. {terms} is replaced by signUpTermsLink, shown as a link.",
+    "placeholders": {
+      "terms": {
+        "type": "String",
+        "example": "CGU"
+      }
+    }
+  },
+  "signUpTermsLink": "CGU",
+  "@signUpTermsLink": {
+    "description": "Screen 01, link text inserted in signUpTerms."
+  },
+  "signUpSubmit": "Créer mon compte",
+  "@signUpSubmit": {
+    "description": "Screen 01 main button."
+  },
+  "signUpHasAccount": "Déjà un compte ?",
+  "@signUpHasAccount": {
+    "description": "Screen 01, followed by signUpLogInLink."
+  },
+  "signUpLogInLink": "Se connecter",
+  "@signUpLogInLink": {
+    "description": "Screen 01, link to the login screen."
+  },
+  "verifyTitle": "Vérifie ton compte",
+  "@verifyTitle": {
+    "description": "Screen 02 title."
+  },
+  "verifySubtitle": "Nous avons envoyé un code à 6 chiffres à {destination}.",
+  "@verifySubtitle": {
+    "description": "Screen 02 subtitle. {destination} is a masked email or phone number.",
+    "placeholders": {
+      "destination": {
+        "type": "String",
+        "example": "g•••@email.com"
+      }
+    }
+  },
+  "verifyCodeNotReceived": "Code non reçu ?",
+  "@verifyCodeNotReceived": {
+    "description": "Screen 02, followed by verifyResend or verifyResendIn."
+  },
+  "verifyResend": "Renvoyer",
+  "@verifyResend": {
+    "description": "Screen 02, resend link once the delay is over."
+  },
+  "verifyResendIn": "Renvoyer dans {time}",
+  "@verifyResendIn": {
+    "description": "Screen 02, resend link during the delay.",
+    "placeholders": {
+      "time": {
+        "type": "String",
+        "example": "0:42"
+      }
+    }
+  },
+  "verifySubmit": "Vérifier le compte",
+  "@verifySubmit": {
+    "description": "Screen 02 main button."
+  },
+  "loginTitle": "Bon retour",
+  "@loginTitle": {
+    "description": "Screen 03 title."
+  },
+  "loginSubtitle": "Connecte-toi à ton espace.",
+  "@loginSubtitle": {
+    "description": "Screen 03 subtitle."
+  },
+  "loginForgotPassword": "Mot de passe oublié ?",
+  "@loginForgotPassword": {
+    "description": "Screen 03, link to screen 04."
+  },
+  "loginSubmit": "Se connecter",
+  "@loginSubmit": {
+    "description": "Screen 03 main button."
+  },
+  "loginNoAccount": "Pas encore de compte ?",
+  "@loginNoAccount": {
+    "description": "Screen 03, followed by loginSignUpLink."
+  },
+  "loginSignUpLink": "S'inscrire",
+  "@loginSignUpLink": {
+    "description": "Screen 03, link to the sign-up screen."
+  },
+  "forgotPasswordTitle": "Mot de passe oublié",
+  "@forgotPasswordTitle": {
+    "description": "Screen 04 title."
+  },
+  "forgotPasswordSubtitle": "Saisis ton courriel ou ton téléphone, nous t'enverrons un lien de réinitialisation.",
+  "@forgotPasswordSubtitle": {
+    "description": "Screen 04 subtitle."
+  },
+  "forgotPasswordSubmit": "Envoyer le lien",
+  "@forgotPasswordSubmit": {
+    "description": "Screen 04 main button."
+  },
+  "profileTitle": "Profil",
+  "@profileTitle": {
+    "description": "Screen 05 title."
+  },
+  "profileEdit": "Modifier le profil",
+  "@profileEdit": {
+    "description": "Screen 05 row, also screen 06 title."
+  },
+  "profilePaymentMethods": "Moyens de paiement",
+  "@profilePaymentMethods": {
+    "description": "Screen 05 row."
+  },
+  "profileMyEvents": "Mes événements",
+  "@profileMyEvents": {
+    "description": "Screen 05 row."
+  },
+  "profileLogOut": "Se déconnecter",
+  "@profileLogOut": {
+    "description": "Screen 05 row."
+  },
+  "profileDeleteAccount": "Supprimer mon compte",
+  "@profileDeleteAccount": {
+    "description": "Screen 05, destructive link."
+  },
+  "errorServer": "Une erreur serveur est survenue.",
+  "@errorServer": {
+    "description": "Shown for ServerFailure."
+  },
+  "errorNetwork": "Pas de connexion internet.",
+  "@errorNetwork": {
+    "description": "Shown for NetworkFailure."
+  },
+  "errorCache": "Impossible de lire les données locales.",
+  "@errorCache": {
+    "description": "Shown for CacheFailure."
+  },
+  "errorValidation": "Certaines informations sont invalides.",
+  "@errorValidation": {
+    "description": "Shown for ValidationFailure."
+  },
+  "errorUnexpected": "Une erreur inattendue est survenue.",
+  "@errorUnexpected": {
+    "description": "Fallback for any other failure."
+  },
+  "tabHome": "Accueil",
+  "@tabHome": {
+    "description": "Bottom tab bar label; keep it to one short word."
+  },
+  "tabEvents": "Événements",
+  "@tabEvents": {
+    "description": "Bottom tab bar label; keep it to one short word."
+  },
+  "tabGuests": "Invités",
+  "@tabGuests": {
+    "description": "Bottom tab bar label; keep it to one short word."
+  },
+  "tabPhotos": "Photos",
+  "@tabPhotos": {
+    "description": "Bottom tab bar label; keep it to one short word."
+  },
+  "tabMessages": "Messages",
+  "@tabMessages": {
+    "description": "Bottom tab bar label; keep it to one short word."
+  },
+  "tabServices": "Services",
+  "@tabServices": {
+    "description": "Bottom tab bar label; keep it to one short word."
+  },
+  "tabRequests": "Demandes",
+  "@tabRequests": {
+    "description": "Bottom tab bar label; keep it to one short word."
+  },
+  "tabCalendar": "Agenda",
+  "@tabCalendar": {
+    "description": "Bottom tab bar label; keep it to one short word."
+  },
+  "tabSeatingPlan": "Plan",
+  "@tabSeatingPlan": {
+    "description": "Bottom tab bar label; keep it to one short word."
+  },
+  "tabSchedule": "Programme",
+  "@tabSchedule": {
+    "description": "Bottom tab bar label; keep it to one short word."
+  },
+  "tabProfile": "Profil",
+  "@tabProfile": {
+    "description": "Bottom tab bar label; keep it to one short word."
+  },
+  "validationRequired": "Ce champ est obligatoire.",
+  "@validationRequired": {
+    "description": "Form error: empty required field."
+  },
+  "passwordShow": "Afficher le mot de passe",
+  "@passwordShow": {
+    "description": "Accessibility label of the eye button in a password field."
+  },
+  "passwordHide": "Masquer le mot de passe",
+  "@passwordHide": {
+    "description": "Accessibility label of the eye button in a password field."
+  },
+  "validationEmail": "Adresse courriel invalide.",
+  "@validationEmail": {
+    "description": "Form error: malformed email."
+  },
+  "validationPassword": "8 caractères min., 1 majuscule, 1 chiffre.",
+  "@validationPassword": {
+    "description": "Form error: password does not meet the rules."
+  },
+  "validationTerms": "Tu dois accepter les CGU pour continuer.",
+  "@validationTerms": {
+    "description": "Form error: terms checkbox not ticked."
+  },
+  "commonBack": "Retour",
+  "@commonBack": {
+    "description": "Accessibility label of the back button."
+  },
+  "commonSettings": "Réglages",
+  "@commonSettings": {
+    "description": "Accessibility label of the settings button."
+  },
+  "verifyCodeLabel": "Code de vérification",
+  "@verifyCodeLabel": {
+    "description": "Accessibility label of the 6-digit code input."
+  },
+  "forgotPasswordSent": "Si un compte existe, tu vas recevoir un message.",
+  "@forgotPasswordSent": {
+    "description": "Confirmation shown after requesting a reset; reveals nothing about the account."
+  },
+  "forgotPasswordBackLead": "Retour à la",
+  "@forgotPasswordBackLead": {
+    "description": "Screen 04, first part of the link back, followed by forgotPasswordBackLink."
+  },
+  "forgotPasswordBackLink": "connexion",
+  "@forgotPasswordBackLink": {
+    "description": "Screen 04, bold link part after forgotPasswordBackLead."
+  },
+  "profileChangePhoto": "Changer la photo",
+  "@profileChangePhoto": {
+    "description": "Accessibility label of the pencil badge on the avatar."
+  }
+}

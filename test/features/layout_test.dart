@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moozo/features/auth/presentation/pages/login_page.dart';
+import 'package:moozo/features/auth/presentation/pages/sign_up_page.dart';
 
 import '../helpers.dart';
 
 /// Every account screen fits a small phone, with and without the keyboard.
 void main() {
-  final pages = <String, Widget>{'login': const LoginPage()};
+  final pages = <String, Widget>{
+    'login': const LoginPage(),
+    'sign up': const SignUpPage(),
+  };
   for (final MapEntry(key: name, value: page) in pages.entries) {
     for (final size in [const Size(320, 568), const Size(390, 844)]) {
       testWidgets('$name fits $size', (tester) async {

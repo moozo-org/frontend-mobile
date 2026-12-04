@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moozo/features/auth/presentation/pages/login_page.dart';
 import 'package:moozo/features/auth/presentation/pages/sign_up_page.dart';
+import 'package:moozo/features/auth/presentation/pages/verify_account_page.dart';
 
 import '../helpers.dart';
 
@@ -10,6 +11,7 @@ void main() {
   final pages = <String, Widget>{
     'login': const LoginPage(),
     'sign up': const SignUpPage(),
+    'verify': const VerifyAccountPage(destination: 'g•••@email.com'),
   };
   for (final MapEntry(key: name, value: page) in pages.entries) {
     for (final size in [const Size(320, 568), const Size(390, 844)]) {

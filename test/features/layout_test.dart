@@ -1,0 +1,25 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:moozo/features/auth/presentation/pages/login_page.dart';
+
+import '../helpers.dart';
+
+/// Every account screen fits a small phone, with and without the keyboard.
+void main() {
+  final pages = <String, Widget>{'login': const LoginPage()};
+  for (final MapEntry(key: name, value: page) in pages.entries) {
+    for (final size in [const Size(320, 568), const Size(390, 844)]) {
+      testWidgets('$name fits $size', (tester) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await pumpMoozo(tester, page);
+        expect(tester.takeException(), isNull);
+        tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox()); // stop timers
+      });
+    }
+  }
+}

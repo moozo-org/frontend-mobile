@@ -41,9 +41,9 @@ void main() {
   });
 
   for (final (device, title) in [
-    (const Locale('fr', 'FR'), "Réinvente l'organisation d'événements."),
-    (const Locale('en', 'US'), 'Event planning, reinvented.'),
-    (const Locale('de', 'DE'), "Réinvente l'organisation d'événements."),
+    (const Locale('fr', 'FR'), 'Bon retour'),
+    (const Locale('en', 'US'), 'Welcome back'),
+    (const Locale('de', 'DE'), 'Bon retour'),
   ]) {
     testWidgets('app follows device language $device', (tester) async {
       tester.platformDispatcher.localesTestValue = [device];

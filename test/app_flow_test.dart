@@ -12,6 +12,25 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('login ↔ sign up ↔ forgot password', (tester) async {
+    tester.platformDispatcher.localesTestValue = [const Locale('fr')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    await tester.pumpWidget(const MoozoApp());
+    await tester.pumpAndSettle();
+    expect(find.text('Bon retour'), findsOneWidget);
+
+    await tapText(tester, "S'inscrire");
+    expect(find.text('Créer un compte'), findsOneWidget);
+    await tester.tap(find.byTooltip('Retour'));
+    await tester.pumpAndSettle();
+    expect(find.text('Bon retour'), findsOneWidget);
+
+    await tapText(tester, 'Mot de passe oublié ?');
+    expect(find.text('Envoyer le lien'), findsOneWidget);
+    await tapText(tester, 'connexion');
+    expect(find.text('Bon retour'), findsOneWidget);
+  });
+
   testWidgets('sign up leads to verification with a masked email', (
     tester,
   ) async {

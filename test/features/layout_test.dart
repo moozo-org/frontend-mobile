@@ -4,6 +4,8 @@ import 'package:moozo/features/auth/presentation/pages/forgot_password_page.dart
 import 'package:moozo/features/auth/presentation/pages/login_page.dart';
 import 'package:moozo/features/auth/presentation/pages/sign_up_page.dart';
 import 'package:moozo/features/auth/presentation/pages/verify_account_page.dart';
+import 'package:moozo/features/profile/presentation/pages/edit_profile_page.dart';
+import 'package:moozo/features/profile/presentation/pages/profile_page.dart';
 
 import '../helpers.dart';
 
@@ -14,6 +16,14 @@ void main() {
     'sign up': const SignUpPage(),
     'verify': const VerifyAccountPage(destination: 'g•••@email.com'),
     'forgot password': const ForgotPasswordPage(),
+    'profile': const ProfilePage(
+      firstName: 'A',
+      lastName: 'B',
+      email: 'a@b.co',
+    ),
+    'edit profile': const EditProfilePage(
+      initial: (firstName: 'A', lastName: 'B', email: 'a@b.co', phone: ''),
+    ),
   };
   for (final MapEntry(key: name, value: page) in pages.entries) {
     for (final size in [const Size(320, 568), const Size(390, 844)]) {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moozo/core/router/app_router.dart';
+import 'package:moozo/features/auth/presentation/pages/forgot_password_page.dart';
 import 'package:moozo/features/auth/presentation/pages/sign_up_page.dart';
 import 'package:moozo/features/auth/presentation/pages/verify_account_page.dart';
 
@@ -86,6 +87,17 @@ void main() {
       expect(find.textContaining('Renvoyer dans 0:02'), findsOneWidget);
       await tester.pump(const Duration(seconds: 3));
     });
+  });
+
+  testWidgets('forgot password requires the identifier', (tester) async {
+    String? got;
+    await pumpMoozo(tester, ForgotPasswordPage(onSubmit: (v) => got = v));
+    await tester.tap(find.text('Envoyer le lien'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ce champ est obligatoire.'), findsOneWidget);
+    await tester.enterText(field('Courriel ou téléphone'), ' jane@x.com');
+    await tester.tap(find.text('Envoyer le lien'));
+    expect(got, 'jane@x.com');
   });
 
   test('maskEmail', () {

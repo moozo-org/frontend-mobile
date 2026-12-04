@@ -5,10 +5,10 @@ import '../errors/failures.dart';
 
 /// Contract every domain use case implements.
 ///
-/// [Type] is the success return type, [Params] the input. Use [NoParams]
+/// [T] is the success return type, [Params] the input. Use [NoParams]
 /// when a use case takes no arguments.
-abstract class UseCase<Type, Params> {
-  Future<Either<Failure, Type>> call(Params params);
+abstract class UseCase<T, Params> {
+  Future<Either<Failure, T>> call(Params params);
 }
 
 class NoParams extends Equatable {

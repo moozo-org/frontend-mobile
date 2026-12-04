@@ -1,0 +1,13 @@
+# Flutter's official localization tool (gen-l10n). See lib/l10n/README.md.
+arb-dir: lib/l10n
+template-arb-file: app_fr.arb
+output-dir: lib/l10n/generated
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+# First entry is the fallback when the device language is not supported.
+preferred-supported-locales: [fr, en]
+nullable-getter: false
+# Every message must carry a description, so translators have context.
+required-resource-attributes: true
+# Keys still missing from a translation are listed here after each generation.
+untranslated-messages-file: .dart_tool/untranslated_messages.json

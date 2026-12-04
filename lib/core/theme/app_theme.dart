@@ -20,11 +20,11 @@ abstract final class AppTheme {
       useMaterial3: true,
       brightness: Brightness.light,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.background,
+      scaffoldBackgroundColor: AppColors.surface,
       fontFamily: AppTextStyles.bodyMedium.fontFamily,
 
       appBarTheme: AppBarTheme(
-        backgroundColor: AppColors.background,
+        backgroundColor: AppColors.surface,
         foregroundColor: AppColors.textPrimary,
         elevation: 0,
         centerTitle: false,
@@ -61,10 +61,15 @@ abstract final class AppTheme {
 
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.field,
+        fillColor: WidgetStateColor.resolveWith((states) {
+          if (states.contains(WidgetState.error)) return AppColors.fieldError;
+          if (states.contains(WidgetState.focused)) return AppColors.surface;
+          return AppColors.field;
+        }),
+        hoverColor: Colors.transparent,
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.lg,
-          vertical: AppSpacing.md,
+          horizontal: 14,
+          vertical: 13,
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
@@ -80,12 +85,18 @@ abstract final class AppTheme {
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
-          borderSide: const BorderSide(color: AppColors.terracotta),
+          borderSide: const BorderSide(color: AppColors.terracotta, width: 1.5),
         ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          borderSide: const BorderSide(color: AppColors.terracotta, width: 1.5),
+        ),
+        errorStyle: AppTextStyles.caption.copyWith(color: AppColors.terracotta),
+        helperStyle: AppTextStyles.caption,
+        helperMaxLines: 2,
+        errorMaxLines: 2,
         labelStyle: AppTextStyles.label,
-        hintStyle: AppTextStyles.bodyMedium.copyWith(
-          color: AppColors.textMuted,
-        ),
+        hintStyle: AppTextStyles.input.copyWith(color: AppColors.textDisabled),
       ),
 
       cardTheme: CardThemeData(

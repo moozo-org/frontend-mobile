@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:moozo/core/router/app_router.dart';
 import 'package:moozo/features/auth/presentation/pages/sign_up_page.dart';
+import 'package:moozo/features/auth/presentation/pages/verify_account_page.dart';
 
 import '../../helpers.dart';
 
@@ -41,5 +43,53 @@ void main() {
         password: 'Password1',
       ));
     });
+  });
+
+  group('verify', () {
+    testWidgets('button unlocks at 6 digits, then submits the code', (
+      tester,
+    ) async {
+      String? got;
+      await pumpMoozo(
+        tester,
+        VerifyAccountPage(destination: 'j•••@x.com', onSubmit: (c) => got = c),
+      );
+      expect(find.textContaining('j•••@x.com'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), '12a3');
+      await tester.pump();
+      expect(find.text('3'), findsOneWidget); // letters are dropped
+      await tester.enterText(find.byType(TextField), '123456');
+      await tester.pump();
+      expect(got, '123456'); // auto-submit when complete
+      got = null;
+      await tester.tap(find.text('Vérifier le compte'));
+      expect(got, '123456');
+    });
+
+    testWidgets('resend unlocks after the delay and restarts it', (
+      tester,
+    ) async {
+      var resent = 0;
+      await pumpMoozo(
+        tester,
+        VerifyAccountPage(
+          destination: 'x',
+          resendDelay: const Duration(seconds: 2),
+          onResend: () => resent++,
+        ),
+      );
+      expect(find.textContaining('Renvoyer dans 0:02'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 2));
+      await tester.tap(find.text('Renvoyer'));
+      await tester.pump();
+      expect(resent, 1);
+      expect(find.textContaining('Renvoyer dans 0:02'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 3));
+    });
+  });
+
+  test('maskEmail', () {
+    expect(maskEmail('gregoire@email.com'), 'g•••@email.com');
+    expect(maskEmail('nope'), 'nope');
   });
 }

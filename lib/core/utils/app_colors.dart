@@ -31,6 +31,11 @@ abstract final class AppColors {
   static const Color field = Color(0xFFF3ECE0);
   static const Color border = Color(0xFFE6D8C8);
   static const Color borderStrong = Color(0xFFEADCCB);
+  static const Color fieldError = Color(0xFFFBF0EC);
+
+  // Disabled controls
+  static const Color disabled = Color(0xFFE6DED2);
+  static const Color textDisabled = Color(0xFFA79C90);
 
   // Stone (muted neutral tone used for chips/status)
   static const Color stone = Color(0xFFEBE1D3);

@@ -1,20 +1,25 @@
+import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 
-/// Centralised formatters (dates, currency) — French locale to match
-/// the product's copy (e.g. "14 juin 2025", "1 200 €").
-abstract final class AppFormatters {
-  static final DateFormat fullDate = DateFormat('d MMMM y', 'fr_FR');
-  static final DateFormat shortDate = DateFormat('dd/MM/y', 'fr_FR');
-  static final DateFormat dayMonth = DateFormat('d MMM', 'fr_FR');
-  static final DateFormat time = DateFormat('HH:mm', 'fr_FR');
+/// Centralised formatters (dates, currency) for the app's current language,
+/// e.g. "14 juin 2025" / "June 14, 2025". The currency is always the euro;
+/// only its formatting follows the language.
+class AppFormatters {
+  final String locale;
 
-  static final NumberFormat currencyEur = NumberFormat.currency(
-    locale: 'fr_FR',
+  const AppFormatters(this.locale);
+
+  factory AppFormatters.of(BuildContext context) =>
+      AppFormatters(Localizations.localeOf(context).toLanguageTag());
+
+  String fullDate(DateTime date) => DateFormat.yMMMMd(locale).format(date);
+  String shortDate(DateTime date) => DateFormat.yMd(locale).format(date);
+  String dayMonth(DateTime date) => DateFormat.MMMd(locale).format(date);
+  String time(DateTime date) => DateFormat.jm(locale).format(date);
+
+  String currency(num amount) => NumberFormat.currency(
+    locale: locale,
     symbol: '€',
     decimalDigits: 0,
-  );
-
-  static String currency(num amount) => currencyEur.format(amount);
-
-  const AppFormatters._();
+  ).format(amount);
 }
